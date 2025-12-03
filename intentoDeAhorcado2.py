@@ -106,7 +106,7 @@ def preguntarReinicio():
     global vidas, puntaje
     respuesta = messagebox.askyesno("¿Quieres jugar otra vez?", f"Puntaje actual: \n{puntaje}")
     if respuesta:
-        inicializaJuego(palabrasListFaciles)
+        inicializaJuego(dificultadSeleccionada) 
     else:
         ventanaMain.destroy()
 #Funcion para verificar fin del juego
@@ -135,11 +135,11 @@ def menuDificultad():
         interfaz()
         inicializaJuego(lista)
     #Botones
-    tk.Button(ventanaMain, text="Facíl", font=("Arial", 14),
+    tk.Button(ventanaMain, text="Facíl", bg="blue", font=("Arial", 14),fg="white",
               command=lambda: setDificultad(palabrasListFaciles)).pack(pady=5)
-    tk.Button(ventanaMain, text="Media", font=("Arial", 14),
+    tk.Button(ventanaMain, text="Media", bg="yellow", font=("Arial", 14),
               command=lambda: setDificultad(palabrasListMedianas)).pack(pady=5)
-    tk.Button(ventanaMain, text="Difícil", font=("Arial", 14),
+    tk.Button(ventanaMain, text="Difícil", bg="red", font=("Arial", 14),
               command=lambda: setDificultad(palabrasListDificiles)).pack(pady=5)
 #--------------------------------------------------------------------------------------------------
 #Función para la interfaz
@@ -154,9 +154,6 @@ def interfaz():
     #informacion de vidas
     labelVidas = tk.Label(ventanaMain, text=f"Vidas: {vidas}", font=("Arial", 14))
     labelVidas.pack()
-    # Iformacion de puntaje
-    labelPuntaje = tk.Label(ventanaMain, text=f"Puntaje: {puntaje}", font=("Arial", 14))
-    labelPuntaje.pack()
     #Letras usadas
     labelDeLetrasInput = tk.Label(ventanaMain, text="Letras usadas:", font=("Arial", 12))
     labelDeLetrasInput.pack(pady=20)
@@ -167,6 +164,9 @@ def interfaz():
     tk.Button(ventanaMain, text="Ingresar", font=("Arial", 12), command=procesarLetra).pack(pady=10)
     #boton que te regresa al menú
     tk.Button(ventanaMain, text="Elegir dificultad", font=("Arial",12), command=menuDificultad).pack(pady=10)
+    # Iformacion de puntaje
+    labelPuntaje = tk.Label(ventanaMain, text=f"Puntaje: {puntaje}", font=("Arial", 12))
+    labelPuntaje.pack()
 #--------------------------------------------------------------------------------------------------
 #Función principal
 def principal():
